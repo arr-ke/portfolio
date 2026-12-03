@@ -4,8 +4,14 @@
 
 @section('content')
 
+<!-- ↓セッションがあるのかを真偽判定しています。 -->
+@if (session('portcrateerror'))
+    <div id="msg" style="display:none;">
+        {{ session('portcrateerror') }}
+    </div>
+@endif
 
-<h1>ポートフォリオ作成</h1>
+<h1 class="top">ポートフォリオ作成</h1>
 
 <h3>
     <div class="header2">
@@ -45,19 +51,26 @@
             <form action="{{ route('ports.index') }}" class="form4" method="get">
                 <button type="submit" class="submit2">一覧</button>
             </form>
+
+            <br>
+
+            <!-- ↓ポートフォリオ作成処理 -->
+            <form action="{{ route('ports.store') }}" enctype="multipart/form-data" method="post">
+                @csrf
+                <div class="form7">
+                    <button type="submit" name="create" value="create" class="submit2">作成</button>
+                </div>
+
+                <br>
+                
+                <div class="form8">
+                    <button type="submit" name="create" value="save" class="submit2">途中保存</button>
+                </div>
         </ul>
     </nav>
 </header>
 
 <h3>
-    <form action="{{ route('ports.store') }}" enctype="multipart/form-data" method="post">
-        <button type="submit" name="create" value="create" class="submit3">作成</button>
-        　
-        <button type="submit" name="create" value="save" class="submit3">途中保存</button>
-
-        <br>
-        <br>
-
         タイトル
         <br>
         <input type="text" name="title" maxlength="30" value="{{ old('title') }}" placeholder="30文字以内" class="text2" required>

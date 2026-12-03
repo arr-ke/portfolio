@@ -69,9 +69,74 @@ class PortController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(PortRequest $request)
     {
-        //
+        // ポートフォリオ作成処理
+
+        // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
+        if ($request->input("back1") == "#000000" && !$request->hasFile("back2")) {
+            // ↓ポートフォリオ作成画面
+            return redirect()->route("ports.create")
+            ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+            ->withInput();
+        
+        // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
+        } else if ($request->input("back1") != "#000000" && $request->hasFile("back2")) {
+            // ↓ポートフォリオ作成画面
+            return redirect()->route("ports.create")
+            ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+            ->withInput();
+        }
+
+
+        $title = $request->input("title");
+        $titlesize = $request->input("titlesize");
+        $titlecolor = $request->input("titlecolor");
+        $back1 = $request->input("back1");
+        $back2 = $request->input("back2");
+        $create = $request->input("create");
+
+        $port = new port;
+
+        $port->user_id = Auth::Auth::user()->id;
+        $port->titlename = $title;
+        $port->titlenamesize = $titlesize;
+        $port->titlenamecolor = $titlecolor;
+
+        // ↓背景画像ではなく、背景色が選択されているのかを真偽判定しています。
+        if ($request->input("back1") != "#000000" && !$request->hasFile("back2")) {
+            $port->backgroundcolor = $back1;
+        // ↓背景色ではなく、背景画像が選択されているのかを真偽判定しています。
+        } else if ($request->input("back1") == "#000000" && $request->hasFile("back2")) {
+            $port->backgroundcolor = $back2;
+        }
+
+        // ↓createがcreateなのかを真偽判定しています。
+        if ($create = "create") {
+            $port->middle = "create";
+        // ↓createがsaveなのかを真偽判定しています。
+        } else if ($create = "save") {
+            $port->middle = "save";
+        }
+
+        $port->created_at = Carbon::now('Asia/Tokyo');
+        $port->updated_at = Carbon::now('Asia/Tokyo');
+
+        // ポートに登録ができたのかを真偽判定しています。
+        if ($port->save()) {
+            
+        } else {
+            // ↓ユーザー登録画面
+            return redirect()->route("ports.create")
+            ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+            ->withInput();
+        }
+
+        $itemcount = 0;
+        foreach ($itemname as $itemnam) {
+            $itemcount++;
+        }
+
     }
 
     /**

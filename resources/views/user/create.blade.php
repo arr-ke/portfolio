@@ -16,7 +16,7 @@
 <br>
 <br>
 
-<!-- ログイン画面 -->
+<!-- ↓ログイン画面 -->
 <form action="{{ route('users.index') }}" class="form2" method="get">
     <button type="submit" class="submit2">ユーザーログイン</button>
 </form>
@@ -24,6 +24,7 @@
 <br>
 <br>
 
+<!-- ↓ユーザー登録処理 -->
 <form action="{{ route('users.store') }}" class="form1" method="post">
     @csrf
 

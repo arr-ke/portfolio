@@ -6,6 +6,12 @@ body {
     font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "MS PMincho", serif;
 }
 
+/* htmlのCSS */
+html {
+    /* リンク移動時のヘッダー高さ調整 */
+    scroll-padding-top: 80px;
+}
+
 /* h1のCSS */
 h1 {
     /* 中央揃え */
@@ -81,6 +87,20 @@ h3 {
     text-align: center;
     /* 外側サイズ */
     margin-left: 70px;
+}
+
+.form7 {
+    /* 中央揃え */
+    text-align: center;
+    /* 外側サイズ */
+    margin-left: 65px;
+}
+
+.form8 {
+    /* 中央揃え */
+    text-align: center;
+    /* 外側サイズ */
+    margin-left: 60px;
 }
 
 /* submit1のCSS */
@@ -303,7 +323,7 @@ h3 {
     margin-left: -20px;
     /* 外側サイズ */
     padding-left: 30px;
-    padding-top: 55px;
+    padding-top: 10px;
     /* 高さサイズ */
     height: 50px;
     /* 横サイズ */
@@ -330,4 +350,8 @@ h3 {
     height: 30px;
     /* 横サイズ */
     width: 100px;
+}
+
+.top {
+    padding-top: 50px;
 }
