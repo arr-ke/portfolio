@@ -55,7 +55,7 @@
 </header>
 
 <h3>
-    <div class="box2" style="background-color: {{ $port->backgroundcolor }};">
+    <div class="box2" style="background-color: {{ $port->backgroundcolor }}; background-image: url('{{ asset($port->backgroundcolor) }}');">
         <h1 style="font-size: {{ $port->titlenamesize }}px; color: {{ $port->titlenamecolor }};">
             {{ $port->titlename }}
         </h1>

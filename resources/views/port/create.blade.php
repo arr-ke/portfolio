@@ -54,23 +54,22 @@
 
             <br>
 
-            <!-- ↓ポートフォリオ作成処理 -->
-            <form action="{{ route('ports.store') }}" enctype="multipart/form-data" method="post">
-                @csrf
-                <div class="form7">
-                    <button type="submit" name="create" value="create" class="submit2">作成</button>
-                </div>
-
-                <br>
-                
-                <div class="form8">
-                    <button type="submit" name="create" value="save" class="submit2">途中保存</button>
-                </div>
+            <div class="form7">
+                <button type="submit" form="form-data" name="create" value="NULL" class="submit2">作成</button>
+            </div>
+            
+            <div class="form8">
+                <button type="submit" form="form-data" name="create" value="save" class="submit2">途中保存</button>
+            </div>
         </ul>
     </nav>
 </header>
 
 <h3>
+    <!-- ↓ポートフォリオ作成処理 -->
+    <form action="{{ route('ports.store') }}" enctype="multipart/form-data" id="form-data" method="post">
+        @csrf
+    
         タイトル
         <br>
         <input type="text" name="title" maxlength="30" value="{{ old('title') }}" placeholder="30文字以内" class="text2" required>
@@ -171,8 +170,6 @@
             <button type="button" id="remove-btn" style="display: none;">-</button>
         </div>
     </form>
-
-    
 </h3>
 
 <script>
