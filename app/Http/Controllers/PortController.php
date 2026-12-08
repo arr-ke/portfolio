@@ -46,7 +46,7 @@ class PortController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(PortRequest $request)
     {
         // ポートフォリオ作成画面処理
 
@@ -57,8 +57,23 @@ class PortController extends Controller
         }
 
         try {
+
+            $id = $request->query('id');
+            
+            if ($id == NULL) {
+                $port = NULL;
+                $portitems = collect();
+                $portitemimgs = collect();
+            } else {
+                $port = Port::findOrFail($id);
+                $portitems = Portitem::all();
+                $portitemimgs = Portitemimg::all();
+            }
+
             // ↓ポートフォリオ作成画面
-            return view("port.create");
+            return view("port.create", compact("port", "portitems", "portitemimgs"));
+
+            
             // 原因不明エラーが起きた時
         } catch (Exception $e) {
             // ↓エラー画面
@@ -72,7 +87,7 @@ class PortController extends Controller
     public function store(PortRequest $request)
     {
         // ポートフォリオ作成処理
-
+        
         // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
         if ($request->input("back1") == "#000000" && !$request->hasFile("back2")) {
             // ↓ポートフォリオ作成画面
@@ -114,10 +129,10 @@ class PortController extends Controller
         }
 
         // ↓createがcreateなのかを真偽判定しています。
-        if ($create = "NULL") {
+        if ($create == "NULL") {
             $port->middle = NULL;
         // ↓createがsaveなのかを真偽判定しています。
-        } else if ($create = "save") {
+        } else if ($create == "save") {
             $port->middle = "save";
         }
 

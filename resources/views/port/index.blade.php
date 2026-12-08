@@ -59,11 +59,19 @@
         @foreach ($ports as $port)
         <!-- ↓ユーザIDとログインIDが一致しているのかを真偽判定しています。 -->
             @if (Auth::id() == $port->user_id)
-                <!-- middleがNULLでないかを真偽判定しています。 -->
-                @if ($port->middle != NULL)
+                <!-- ↓middleがNULLでないかと作成日と更新日の日付が一致しているのかを真偽判定しています。 -->
+                @if ($port->middle != NULL && $port->created_at == $port->updated_at)
                     製作中
+                    <!-- ↓ポートフォリオ作成画面 -->
+                    <a href="{{ route('ports.create', ['id' => $port->id]) }}"><h3>{{ $port->titlename }}</h3></a>
+                <!-- ↓middleがNULLでないかと作成日と更新日の日付が一致していないのかを真偽判定しています。 -->
+                @elseif ($port->middle != NULL && $port->created_at != $port->updated_at)
+                    編集中
+                    <a href="{{ route('ports.show', $port->id) }}"><h3>{{ $port->titlename }}</h3></a>
+                @else
+                    <!-- ↓ポートフォリオ閲覧画面 -->
+                    <a href="{{ route('ports.show', $port->id) }}"><h3>{{ $port->titlename }}</h3></a>
                 @endif
-                <a href="{{ route('ports.show', $port->id) }}"><h3>{{ $port->titlename }}</h3></a>
             @endif
             <br>
         @endforeach
