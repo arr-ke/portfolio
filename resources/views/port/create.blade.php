@@ -69,7 +69,7 @@
 @if (isset($port))
     <h3>
         <!-- ↓ポートフォリオ作成処理 -->
-        <form action="{{ route('ports.store') }}" enctype="multipart/form-data" id="form-data" method="post">
+        <form action="{{ route('ports.store', ['id' => $port->id]) }}" enctype="multipart/form-data" id="form-data" method="post">
             @csrf
         
             タイトル
@@ -268,6 +268,17 @@
                                     @endif
 
                                     <img src="{{ asset($portitemimg->image_name) }}" height="100" width="150">
+                                    
+                                    <br>
+
+                                    <select name="imageselect[][]" class="select">
+                                        
+                                        <option value="nodelete">画像を削除しない</option>
+                                        <option value="delete">画像を削除する</option>
+
+                                    </select>
+                                    
+                                    <br>
                                     
                                     <!-- ↓count2が5なのかを真偽判定しています。 -->
                                     @if ($count2 == 5)
