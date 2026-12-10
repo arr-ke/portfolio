@@ -12,6 +12,7 @@ use App\Models\Portitemimg;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Exception;
@@ -114,12 +115,12 @@ class PortController extends Controller
 
                 $port->user_id = Auth::user()->id;
                 $port->titlename = $request->input("title");
-                $port->titlenamesize = $request->input("titlecolor");
+                $port->titlenamesize = $request->input("titlesize");
                 $port->titlenamecolor = $request->input("titlecolor");
 
                 // ↓背景画像ではなく、背景色が選択されているのかを真偽判定しています。
                 if ($request->input("back1") != "#000000" && !$request->hasFile("back2")) {
-                    $port->backgroundcolor = $back1;
+                    $port->backgroundcolor = $request->input("back1");
                 // ↓背景色ではなく、背景画像が選択されているのかを真偽判定しています。
                 } else if ($request->input("back1") == "#000000" && $request->hasFile("back2")) {
                     
@@ -156,6 +157,24 @@ class PortController extends Controller
 
                             // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
                             if ($portitem->save()) {
+
+                                $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+
+                                foreach ($portitemimgs as $portitemimg) {
+                                    // ↓画像が削除するが選択されているのかを真偽判定しています。
+                                    if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
+                                        $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                        
+                                        // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                        if (Storage::disk('public')->exists($deletepath)) {
+                                            // ↓画像削除
+                                            Storage::disk('public')->delete($deletepath);
+                                        }
+
+                                        $portitemimg->delete();
+                                    }
+                                }
+
                                 // ↓項目画像に画像があるのかを真偽判定しています。
                                 if ($request->hasFile("image.$i")) {
                                     $files = $request->file("image.$i");
@@ -203,12 +222,19 @@ class PortController extends Controller
                     ->withInput();
                 }
 
+                $port = Port::findOrFail($id);
+                $portitems = Portitem::all();
+                $portitemimgs = Portitemimg::all();
+
+                // ↓ポートフォリオ作成画面
+                return view("port.create", compact("port", "portitems", "portitemimgs"));
+
+            // ↓createがNULLなのかを真偽判定しています。
+            } else if ($request->input("create") == "NULL") {
 
             }
 
-
-            // ↓ポートフォリオ作成画面
-            return view("port.create", compact("id"));
+            
         } else {
 
             // ポートフォリオ作成処理

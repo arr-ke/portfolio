@@ -138,8 +138,15 @@
             or
             <input type="file" name="back2">
 
+            <br>
+            <br>
+
             <!-- ↓背景画像が使用されているのかを真偽判定しています。 -->
-            @if ($port->backgroundcolor == "#")
+            @if ($port->backgroundcolor != "#")
+                現在の背景画像
+                <br>
+                <br>
+
                 <img src="{{ asset($port->backgroundcolor) }}" height="100" width="150">
             @endif
 
@@ -256,46 +263,52 @@
                             <br>
                             
                             @php
-                                $count2 = 1;
+                                $count2 = 0;
                             @endphp
-                            @foreach ($portitemimgs as $portitemimg)
-                                <!-- ↓ポート項目IDとポート項目画像のポート項目IDが一致しているのかを真偽判定しています。 -->
-                                @if ($portitem->id == $portitemimg->portitem_id)
-                                    <!-- ↓count2が5なのかを真偽判定しています。 -->
-                                    @if ($count2 == 1)
-                                        現在の画像
-                                        <br>
-                                    @endif
 
-                                    <img src="{{ asset($portitemimg->image_name) }}" height="100" width="150">
-                                    
-                                    <br>
+                            @if (filled($portitem->itemname))
+                                <div class="existing-images">
 
-                                    <select name="imageselect[][]" class="select">
-                                        
-                                        <option value="nodelete">画像を削除しない</option>
-                                        <option value="delete">画像を削除する</option>
+                                    @foreach ($portitemimgs as $portitemimg)
+                                        <!-- ↓ポート項目IDとポート項目画像のポート項目IDが一致しているのかを真偽判定しています。 -->
+                                        @if ($portitem->id == $portitemimg->portitem_id)
+                                            @php
+                                                $count2++;
+                                            @endphp
 
-                                    </select>
-                                    
-                                    <br>
-                                    
-                                    <!-- ↓count2が5なのかを真偽判定しています。 -->
-                                    @if ($count2 == 5)
-                                        <br>
-                                    @endif
+                                            <!-- ↓count2が5なのかを真偽判定しています。 -->
+                                            @if ($count2 == 1)
+                                                現在の画像
+                                                <br>
+                                            @endif
 
-                                    @php
-                                        $count2++;
-                                    @endphp
-                                @endif
-                            @endforeach
+                                            <img src="{{ asset($portitemimg->image_name) }}" height="100" width="150">
+                                            
+                                            <br>
+
+                                            <select name="imageselect[{{ $portitemimg->id }}]" class="select">
+                                                <option value="nodelete">画像を削除しない</option>
+                                                <option value="delete">画像を削除する</option>
+                                            </select>
+                                            
+                                            <br>
+                                            
+                                            <!-- ↓count2が5なのかを真偽判定しています。 -->
+                                            @if ($count2 == 5)
+                                                <br>
+                                            @endif
+
+                                            
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @endif
 
                             <br>
 
                             <label for="image-upload">画像を選択（最大10枚まで）</label>
                             <br>
-                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                            <input type="file" name="image[0][]" data-existing-count="{{ $count2 }}" id="image-upload" accept="image/*" class="input-image" multiple>
                         </div>
                     @endif
                 @endforeach
@@ -476,6 +489,12 @@
             clone.querySelectorAll('input[type="color"]').forEach(color => color.value = '#000000');
             clone.querySelector('input[type="file"]').value = '';
 
+            // 複製した画像を削除
+            const existingImages = clone.querySelector('.existing-images');
+            if (existingImages) {
+                existingImages.remove();
+            }
+
             container.appendChild(clone);
             updateState();
         });
@@ -497,15 +516,22 @@
             if (!event.target.classList.contains('input-image')) return;
 
             const files = event.target.files;
+            
+            // HTMLのdata-existing-count属性からDB上の既存画像数を取得
+            const existingCount = parseInt(event.target.dataset.existingCount || 0, 10);
+            
+            // 既存枚数 ＋ 新規選択枚数 の合計を計算
+            const totalCount = existingCount + files.length;
 
-            // ↓画像が10枚をこえていないのかを真偽判定しています。
-            if (files.length > MAX_FILES) {
-                alert(`画像は各項目最大${MAX_FILES}までです。`);
+            // 合計が10枚を超えていないか判定
+            if (totalCount > MAX_FILES) {
+                const remaining = Math.max(0, MAX_FILES - existingCount);
+                alert(`画像は各項目最大${MAX_FILES}枚までです。（現在${existingCount}枚登録済みのため、あと${remaining}枚まで追加できます）`);
                 event.target.value = '';
                 return;
             }
 
-            console.log(`${files.length}枚の画像が選択されました`);
+            console.log(`既存${existingCount}枚 + 新規${files.length}枚 = 合計${totalCount}枚です`);
         });
 
         updateState();
