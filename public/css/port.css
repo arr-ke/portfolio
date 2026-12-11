@@ -344,6 +344,13 @@ h3 {
     font-size: 20px;
 }
 
+/* valueのCSS */
+.value {
+    /* 外側サイズ */
+    margin-bottom: 50px;
+    margin-right: -160px;
+}
+
 /* colortのCSS */
 .color {
     /* 高さサイズ */
@@ -353,5 +360,6 @@ h3 {
 }
 
 .top {
+    /* 内側サイズ */
     padding-top: 50px;
 }

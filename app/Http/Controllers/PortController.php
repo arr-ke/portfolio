@@ -88,22 +88,41 @@ class PortController extends Controller
      */
     public function store(PortRequest $request)
     {
-        // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
-        if ($request->input("back1") == "#000000" && !$request->hasFile("back2")) {
-            // ↓ポートフォリオ作成画面
-            return redirect()->route("ports.create")
-            ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-            ->withInput();
-        
-        // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
-        } else if ($request->input("back1") != "#000000" && $request->hasFile("back2")) {
-            // ↓ポートフォリオ作成画面
-            return redirect()->route("ports.create")
-            ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-            ->withInput();
-        }
-
         $id = $request->query('id');
+
+        // ↓idがNULLではないのかを真偽判定しています。
+        if ($id != NULL) {
+            // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
+            if ($request->input("back1") == "#000000" && !$request->hasFile("back2")) {
+                // ↓ポートフォリオ作成画面
+                return redirect()->route("ports.create", ['id' => $id])
+                ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->withInput();
+            
+            // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
+            } else if ($request->input("back1") != "#000000" && $request->hasFile("back2")) {
+                // ↓ポートフォリオ作成画面
+                return redirect()->route("ports.create", ['id' => $id])
+                ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->withInput();
+            }
+        } else {
+            // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
+            if ($request->input("back1") == "#000000" && !$request->hasFile("back2")) {
+                // ↓ポートフォリオ作成画面
+                return redirect()->route("ports.create")
+                ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->withInput();
+            
+            // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
+            } else if ($request->input("back1") != "#000000" && $request->hasFile("back2")) {
+                // ↓ポートフォリオ作成画面
+                return redirect()->route("ports.create")
+                ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->withInput();
+            }
+        }
+        
 
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
@@ -231,10 +250,125 @@ class PortController extends Controller
 
             // ↓createがNULLなのかを真偽判定しています。
             } else if ($request->input("create") == "NULL") {
+                // 途中保存したものを作成処理
 
+                $port = Port::findOrFail($id);
+
+                $port->user_id = Auth::user()->id;
+                $port->titlename = $request->input("title");
+                $port->titlenamesize = $request->input("titlesize");
+                $port->titlenamecolor = $request->input("titlecolor");
+
+                // ↓背景画像ではなく、背景色が選択されているのかを真偽判定しています。
+                if ($request->input("back1") != "#000000" && !$request->hasFile("back2")) {
+                    $port->backgroundcolor = $request->input("back1");
+                // ↓背景色ではなく、背景画像が選択されているのかを真偽判定しています。
+                } else if ($request->input("back1") == "#000000" && $request->hasFile("back2")) {
+                    
+                    $path = $request->file("back2")->store('image', 'public');
+                    $port->backgroundcolor = 'storage/' . $path;
+                }
+
+                $port->middle = NULL;
+
+                $port->updated_at = Carbon::now('Asia/Tokyo');
+
+                // ↓ポートフォリオ名テーブルに更新ができたのかを真偽判定しています。
+                if ($port->save()) {
+
+                    $itemcount = count($request->input('itemname', []));
+
+                    $portitems = Portitem::where('port_id', $port->id)->get();
+
+                    $i = 0;
+
+                    foreach($portitems as $portitem) {
+                        // ↓iはitemcountを超えていないのかを真偽判定しています。
+                        if ($i < $itemcount) {
+                            $portitem->port_id = $port->id;
+                            
+                            $portitem->itemname = $request->input("itemname.$i");
+                            $portitem->itemfontsize = $request->input("itemfontsize.$i");
+                            $portitem->itemfontcolor = $request->input("itemfontcolor.$i");
+                            $portitem->contentname = $request->input("contentname.$i");
+                            $portitem->contentsize = $request->input("contentsize.$i");
+                            $portitem->contentcolor = $request->input("contentcolor.$i");
+
+                            $portitem->updated_at = Carbon::now('Asia/Tokyo');
+
+                            // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
+                            if ($portitem->save()) {
+
+                                $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+
+                                foreach ($portitemimgs as $portitemimg) {
+                                    // ↓画像が削除するが選択されているのかを真偽判定しています。
+                                    if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
+                                        $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                        
+                                        // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                        if (Storage::disk('public')->exists($deletepath)) {
+                                            // ↓画像削除
+                                            Storage::disk('public')->delete($deletepath);
+                                        }
+
+                                        $portitemimg->delete();
+                                    }
+                                }
+
+                                // ↓項目画像に画像があるのかを真偽判定しています。
+                                if ($request->hasFile("image.$i")) {
+                                    $files = $request->file("image.$i");
+
+                                    if (!is_array($files)) {
+                                        $files = [$files];
+                                    }
+
+                                    foreach ($files as $img) {
+                                        $portitemimg = new portitemimg;
+
+                                        $portitemimg->port_id = $portitem->port_id;
+                                        $portitemimg->portitem_id = $portitem->id;;
+
+                                        $path = $img->store('image', 'public');
+                                        $portitemimg->image_name = 'storage/' . $path;
+
+                                        $portitemimg->created_at = Carbon::now('Asia/Tokyo');
+                                        $portitemimg->updated_at = Carbon::now('Asia/Tokyo');
+
+                                        // ↓ポートフォリオ項目画像テーブルに登録ができたのかを真偽判定しています。
+                                        if ($portitemimg->save()) {
+
+                                        } else {
+                                            // ↓ポートフォリオ作成画面
+                                            return redirect()->route("ports.create")
+                                            ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                            ->withInput();
+                                        }
+                                    }
+                                }
+                            } else {
+                                // ↓ポートフォリオ作成画面
+                                return redirect()->route("ports.create")
+                                ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                ->withInput();
+                            }
+                            $i++;
+                        }
+                    }
+                } else {
+                    // ↓ポートフォリオ作成画面
+                    return redirect()->route("ports.create")
+                    ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                    ->withInput();
+                }
+
+                $ports = Port::all();
+
+                // ↓ポートフォリオ一覧画面
+                return view("port.index", compact("ports"));
             }
 
-            
         } else {
 
             // ポートフォリオ作成処理

@@ -142,16 +142,13 @@
             <br>
 
             <!-- ↓背景画像が使用されているのかを真偽判定しています。 -->
-            @if ($port->backgroundcolor != "#")
+            @if (!str_contains($port->backgroundcolor, '#'))
                 現在の背景画像
                 <br>
                 <br>
 
                 <img src="{{ asset($port->backgroundcolor) }}" height="100" width="150">
             @endif
-
-            <br>
-            <br>
 
             @php 
                 $count = 1;
@@ -281,18 +278,15 @@
                                                 現在の画像
                                                 <br>
                                             @endif
-
-                                            <img src="{{ asset($portitemimg->image_name) }}" height="100" width="150">
                                             
-                                            <br>
-
+                                            <img src="{{ asset($portitemimg->image_name) }}" height="100" width="150" class="value">
+                                                                                        
                                             <select name="imageselect[{{ $portitemimg->id }}]" class="select">
-                                                <option value="nodelete">画像を削除しない</option>
-                                                <option value="delete">画像を削除する</option>
+                                                <option value="nodelete" class="value">画像を削除しない</option>
+                                                <option value="delete" class="value">画像を削除する</option>
                                             </select>
-                                            
-                                            <br>
-                                            
+                                                
+                                                                                    
                                             <!-- ↓count2が5なのかを真偽判定しています。 -->
                                             @if ($count2 == 5)
                                                 <br>
@@ -488,6 +482,7 @@
             clone.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
             clone.querySelectorAll('input[type="color"]').forEach(color => color.value = '#000000');
             clone.querySelector('input[type="file"]').value = '';
+
 
             // 複製した画像を削除
             const existingImages = clone.querySelector('.existing-images');
