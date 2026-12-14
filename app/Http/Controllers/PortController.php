@@ -156,84 +156,90 @@ class PortController extends Controller
 
                     $itemcount = count($request->input('itemname', []));
 
-                    $portitems = Portitem::where('port_id', $port->id)->get();
+                    $portitems = Portitem::where('port_id', $port->id)->get()->values();
 
-                    $i = 0;
-
-                    foreach($portitems as $portitem) {
-                        // ↓iはitemcountを超えていないのかを真偽判定しています。
-                        if ($i < $itemcount) {
+                    for($i = 0;  $i < $itemcount; $i++) {
+                        // ↓i番目に対応する項目IDがあるのかを真偽判定しています。
+                        if (isset($portitems[$i])) {
+                            // 項目更新処理
+                            $portitem = $portitems[$i];
+                        } else {
+                            // 項目登録処理
+                            $portitem = new Portitem();
                             $portitem->port_id = $port->id;
-                            
-                            $portitem->itemname = $request->input("itemname.$i");
-                            $portitem->itemfontsize = $request->input("itemfontsize.$i");
-                            $portitem->itemfontcolor = $request->input("itemfontcolor.$i");
-                            $portitem->contentname = $request->input("contentname.$i");
-                            $portitem->contentsize = $request->input("contentsize.$i");
-                            $portitem->contentcolor = $request->input("contentcolor.$i");
-
-                            $portitem->updated_at = Carbon::now('Asia/Tokyo');
-
-                            // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
-                            if ($portitem->save()) {
-
-                                $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
-
-                                foreach ($portitemimgs as $portitemimg) {
-                                    // ↓画像が削除するが選択されているのかを真偽判定しています。
-                                    if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
-                                        $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
-                                        
-                                        // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
-                                        if (Storage::disk('public')->exists($deletepath)) {
-                                            // ↓画像削除
-                                            Storage::disk('public')->delete($deletepath);
-                                        }
-
-                                        $portitemimg->delete();
-                                    }
-                                }
-
-                                // ↓項目画像に画像があるのかを真偽判定しています。
-                                if ($request->hasFile("image.$i")) {
-                                    $files = $request->file("image.$i");
-
-                                    if (!is_array($files)) {
-                                        $files = [$files];
-                                    }
-
-                                    foreach ($files as $img) {
-                                        $portitemimg = new portitemimg;
-
-                                        $portitemimg->port_id = $portitem->port_id;
-                                        $portitemimg->portitem_id = $portitem->id;;
-
-                                        $path = $img->store('image', 'public');
-                                        $portitemimg->image_name = 'storage/' . $path;
-
-                                        $portitemimg->created_at = Carbon::now('Asia/Tokyo');
-                                        $portitemimg->updated_at = Carbon::now('Asia/Tokyo');
-
-                                        // ↓ポートフォリオ項目画像テーブルに登録ができたのかを真偽判定しています。
-                                        if ($portitemimg->save()) {
-
-                                        } else {
-                                            // ↓ポートフォリオ作成画面
-                                            return redirect()->route("ports.create")
-                                            ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
-                                            ->withInput();
-                                        }
-                                    }
-                                }
-                            } else {
-                                // ↓ポートフォリオ作成画面
-                                return redirect()->route("ports.create")
-                                ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
-                                ->withInput();
-                            }
-                            $i++;
+                            $portitem->created_at = Carbon::now('Asia/Tokyo');
                         }
+                        
+                        $portitem->itemname = $request->input("itemname.$i");
+                        $portitem->itemfontsize = $request->input("itemfontsize.$i");
+                        $portitem->itemfontcolor = $request->input("itemfontcolor.$i");
+                        $portitem->contentname = $request->input("contentname.$i");
+                        $portitem->contentsize = $request->input("contentsize.$i");
+                        $portitem->contentcolor = $request->input("contentcolor.$i");
+
+                        $portitem->updated_at = Carbon::now('Asia/Tokyo');
+
+                        // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
+                        if ($portitem->save()) {
+
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+
+                            foreach ($portitemimgs as $portitemimg) {
+                                // ↓画像が削除するが選択されているのかを真偽判定しています。
+                                if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
+                                    $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                    
+                                    // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                    if (Storage::disk('public')->exists($deletepath)) {
+                                        // ↓画像削除
+                                        Storage::disk('public')->delete($deletepath);
+                                    }
+
+                                    $portitemimg->delete();
+                                }
+                            }
+
+                            // ↓項目画像に画像があるのかを真偽判定しています。
+                            if ($request->hasFile("image.$i")) {
+                                $files = $request->file("image.$i");
+
+                                if (!is_array($files)) {
+                                    $files = [$files];
+                                }
+
+                                foreach ($files as $img) {
+                                    $portitemimg = new portitemimg;
+
+                                    $portitemimg->port_id = $portitem->port_id;
+                                    $portitemimg->portitem_id = $portitem->id;;
+
+                                    $path = $img->store('image', 'public');
+                                    $portitemimg->image_name = 'storage/' . $path;
+
+                                    $portitemimg->created_at = Carbon::now('Asia/Tokyo');
+                                    $portitemimg->updated_at = Carbon::now('Asia/Tokyo');
+
+                                    // ↓ポートフォリオ項目画像テーブルに登録ができたのかを真偽判定しています。
+                                    if ($portitemimg->save()) {
+
+                                    } else {
+                                        // ↓ポートフォリオ作成画面
+                                        return redirect()->route("ports.create")
+                                        ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->withInput();
+                                    }
+                                }
+                            }
+                        } else {
+                            // ↓ポートフォリオ作成画面
+                            return redirect()->route("ports.create")
+                            ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->withInput();
+                        }
+ 
                     }
+
+                    
                 } else {
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create")
@@ -278,84 +284,92 @@ class PortController extends Controller
 
                     $itemcount = count($request->input('itemname', []));
 
-                    $portitems = Portitem::where('port_id', $port->id)->get();
+                    $portitems = Portitem::where('port_id', $port->id)->get()->values();
 
-                    $i = 0;
-
-                    foreach($portitems as $portitem) {
-                        // ↓iはitemcountを超えていないのかを真偽判定しています。
-                        if ($i < $itemcount) {
+                    for($i = 0;  $i < $itemcount; $i++) {
+                        // ↓i番目に対応する項目IDがあるのかを真偽判定しています。
+                        if (isset($portitems[$i])) {
+                            // 項目更新処理
+                            $portitem = $portitems[$i];
+                        } else {
+                            // 項目登録処理
+                            $portitem = new Portitem();
                             $portitem->port_id = $port->id;
-                            
-                            $portitem->itemname = $request->input("itemname.$i");
-                            $portitem->itemfontsize = $request->input("itemfontsize.$i");
-                            $portitem->itemfontcolor = $request->input("itemfontcolor.$i");
-                            $portitem->contentname = $request->input("contentname.$i");
-                            $portitem->contentsize = $request->input("contentsize.$i");
-                            $portitem->contentcolor = $request->input("contentcolor.$i");
+                            $portitem->created_at = Carbon::now('Asia/Tokyo');
+                        }
+                        
+                        $portitem->itemname = $request->input("itemname.$i");
+                        $portitem->itemfontsize = $request->input("itemfontsize.$i");
+                        $portitem->itemfontcolor = $request->input("itemfontcolor.$i");
+                        $portitem->contentname = $request->input("contentname.$i");
+                        $portitem->contentsize = $request->input("contentsize.$i");
+                        $portitem->contentcolor = $request->input("contentcolor.$i");
 
-                            $portitem->updated_at = Carbon::now('Asia/Tokyo');
+                        $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
-                            // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
-                            if ($portitem->save()) {
 
-                                $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+                        // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
+                        if ($portitem->save()) {
 
-                                foreach ($portitemimgs as $portitemimg) {
-                                    // ↓画像が削除するが選択されているのかを真偽判定しています。
-                                    if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
-                                        $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
-                                        
-                                        // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
-                                        if (Storage::disk('public')->exists($deletepath)) {
-                                            // ↓画像削除
-                                            Storage::disk('public')->delete($deletepath);
-                                        }
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
 
-                                        $portitemimg->delete();
+                            foreach ($portitemimgs as $portitemimg) {
+                                // ↓画像が削除するが選択されているのかを真偽判定しています。
+                                if ($request->input("imageselect.{$portitemimg->id}") === "delete") {
+                                    $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                    
+                                    // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                    if (Storage::disk('public')->exists($deletepath)) {
+                                        // ↓画像削除
+                                        Storage::disk('public')->delete($deletepath);
                                     }
+
+                                    $portitemimg->delete();
                                 }
-
-                                // ↓項目画像に画像があるのかを真偽判定しています。
-                                if ($request->hasFile("image.$i")) {
-                                    $files = $request->file("image.$i");
-
-                                    if (!is_array($files)) {
-                                        $files = [$files];
-                                    }
-
-                                    foreach ($files as $img) {
-                                        $portitemimg = new portitemimg;
-
-                                        $portitemimg->port_id = $portitem->port_id;
-                                        $portitemimg->portitem_id = $portitem->id;;
-
-                                        $path = $img->store('image', 'public');
-                                        $portitemimg->image_name = 'storage/' . $path;
-
-                                        $portitemimg->created_at = Carbon::now('Asia/Tokyo');
-                                        $portitemimg->updated_at = Carbon::now('Asia/Tokyo');
-
-                                        // ↓ポートフォリオ項目画像テーブルに登録ができたのかを真偽判定しています。
-                                        if ($portitemimg->save()) {
-
-                                        } else {
-                                            // ↓ポートフォリオ作成画面
-                                            return redirect()->route("ports.create")
-                                            ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
-                                            ->withInput();
-                                        }
-                                    }
-                                }
-                            } else {
-                                // ↓ポートフォリオ作成画面
-                                return redirect()->route("ports.create")
-                                ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
-                                ->withInput();
                             }
-                            $i++;
+
+                            // ↓項目画像に画像があるのかを真偽判定しています。
+                            if ($request->hasFile("image.$i")) {
+                                $files = $request->file("image.$i");
+
+                                if (!is_array($files)) {
+                                    $files = [$files];
+                                }
+
+                                foreach ($files as $img) {
+                                    $portitemimg = new portitemimg;
+
+                                    $portitemimg->port_id = $portitem->port_id;
+                                    $portitemimg->portitem_id = $portitem->id;;
+
+                                    $path = $img->store('image', 'public');
+                                    $portitemimg->image_name = 'storage/' . $path;
+
+                                    $portitemimg->created_at = Carbon::now('Asia/Tokyo');
+                                    $portitemimg->updated_at = Carbon::now('Asia/Tokyo');
+
+                                    // ↓ポートフォリオ項目画像テーブルに登録ができたのかを真偽判定しています。
+                                    if ($portitemimg->save()) {
+
+                                    } else {
+                                        // ↓ポートフォリオ作成画面
+                                        return redirect()->route("ports.create")
+                                        ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->withInput();
+                                    }
+                                }
+                            }
+                            
+
+                        } else {
+                            // ↓ポートフォリオ作成画面
+                            return redirect()->route("ports.create")
+                            ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->withInput();
                         }
                     }
+
+                    
                 } else {
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create")
