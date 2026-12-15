@@ -155,15 +155,23 @@
                 $count1 = 1;
             @endphp
 
-            
-
             <!-- 項目全体を囲む親コンテナ -->
             <div id="items-container">
                 @foreach ($portitems as $portitem)
                     <!-- ↓ポートIDとポート項目のポートIDが一致しているのかを真偽判定しています。 -->
                     @if ($port->id == $portitem->port_id)
                         <!-- 1つ目のブロック（初期表示・削除不可） -->
-                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                        <div class="item-block" id="itemselect[]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            
+                            <!-- <div class="itemselect-wrap" style="display: none;"> -->
+                                <select name="itemselect[]" class="select">
+                                    <option value="nodelete" class="value">項目を削除しない</option>
+                                    <option value="delete" class="value">項目を削除する</option>
+                                </select>
+                                <br>
+                                <br>
+                            <!-- </div> -->
+                            
                             <span class="label-itemname">項目{{ $count1 }}名</span>
                             <br>
                             <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
@@ -488,6 +496,17 @@
             const existingImages = clone.querySelector('.existing-images');
             if (existingImages) {
                 existingImages.remove();
+            }
+
+            // 増やしたブロックでは項目削除の select を表示・有効化する
+            const selectWrap = clone.querySelector('.itemselect-wrap');
+            if (selectWrap) {
+                selectWrap.style.display = '';
+                const select = selectWrap.querySelector('select');
+                if (select) {
+                    select.disabled = false;
+                    select.selectedIndex = 0;
+                }
             }
 
             container.appendChild(clone);

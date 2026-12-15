@@ -239,7 +239,31 @@ class PortController extends Controller
  
                     }
 
-                    
+                    $portitems = Portitem::where('port_id', $port->id)->get()->values();
+
+                    foreach ($portitems as $index => $portitem) {
+                        // ↓項目削除が選択されているのかを真偽判定しています。
+                        if ($request->input("itemselect.{$index}") === "delete") {
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+
+                            foreach ($portitemimgs as $portitemimg) {
+                                
+                                $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                
+                                // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                if (Storage::disk('public')->exists($deletepath)) {
+                                    // ↓画像削除
+                                    Storage::disk('public')->delete($deletepath);
+                                }
+
+                                $portitemimg->delete();
+                                
+                            }
+
+                            $portitem->delete();
+                        }
+                    }
+
                 } else {
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create")
@@ -307,7 +331,6 @@ class PortController extends Controller
 
                         $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
-
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
                         if ($portitem->save()) {
 
@@ -359,17 +382,40 @@ class PortController extends Controller
                                     }
                                 }
                             }
-                            
-
                         } else {
                             // ↓ポートフォリオ作成画面
                             return redirect()->route("ports.create")
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                             ->withInput();
                         }
+ 
                     }
 
-                    
+                    $portitems = Portitem::where('port_id', $port->id)->get()->values();
+
+                    foreach ($portitems as $index => $portitem) {
+                        // ↓項目削除が選択されているのかを真偽判定しています。
+                        if ($request->input("itemselect.{$index}") === "delete") {
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+
+                            foreach ($portitemimgs as $portitemimg) {
+                                
+                                $deletepath = Str::replaceFirst('storage/', '', ltrim($portitemimg->image_name, '/'));
+                                
+                                // ↓画像フォルダーに画像ファイルがあるのかを真偽判定しています。
+                                if (Storage::disk('public')->exists($deletepath)) {
+                                    // ↓画像削除
+                                    Storage::disk('public')->delete($deletepath);
+                                }
+
+                                $portitemimg->delete();
+                                
+                            }
+
+                            $portitem->delete();
+                        }
+                    }
+
                 } else {
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create")
