@@ -182,7 +182,9 @@ class PortController extends Controller
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
                         if ($portitem->save()) {
 
-                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)
+                                                        ->where('portitem_id', $portitem->id)
+                                                        ->get();
 
                             foreach ($portitemimgs as $portitemimg) {
                                 // ↓画像が削除するが選択されているのかを真偽判定しています。
@@ -244,7 +246,9 @@ class PortController extends Controller
                     foreach ($portitems as $index => $portitem) {
                         // ↓項目削除が選択されているのかを真偽判定しています。
                         if ($request->input("itemselect.{$index}") === "delete") {
-                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)
+                                                        ->where('portitem_id', $portitem->id)
+                                                        ->get();
 
                             foreach ($portitemimgs as $portitemimg) {
                                 
@@ -255,11 +259,8 @@ class PortController extends Controller
                                     // ↓画像削除
                                     Storage::disk('public')->delete($deletepath);
                                 }
-
                                 $portitemimg->delete();
-                                
                             }
-
                             $portitem->delete();
                         }
                     }
@@ -334,7 +335,9 @@ class PortController extends Controller
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
                         if ($portitem->save()) {
 
-                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)
+                                            ->where('portitem_id', $portitem->id)
+                                            ->get();
 
                             foreach ($portitemimgs as $portitemimg) {
                                 // ↓画像が削除するが選択されているのかを真偽判定しています。
@@ -388,7 +391,6 @@ class PortController extends Controller
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                             ->withInput();
                         }
- 
                     }
 
                     $portitems = Portitem::where('port_id', $port->id)->get()->values();
@@ -396,7 +398,9 @@ class PortController extends Controller
                     foreach ($portitems as $index => $portitem) {
                         // ↓項目削除が選択されているのかを真偽判定しています。
                         if ($request->input("itemselect.{$index}") === "delete") {
-                            $portitemimgs = Portitemimg::where('port_id', $port->id)->get();
+                            $portitemimgs = Portitemimg::where('port_id', $port->id)
+                                            ->where('portitem_id', $portitem->id)
+                                            ->get()->values();
 
                             foreach ($portitemimgs as $portitemimg) {
                                 
@@ -408,10 +412,8 @@ class PortController extends Controller
                                     Storage::disk('public')->delete($deletepath);
                                 }
 
-                                $portitemimg->delete();
-                                
+                                $portitemimg->delete(); 
                             }
-
                             $portitem->delete();
                         }
                     }
@@ -430,7 +432,6 @@ class PortController extends Controller
             }
 
         } else {
-
             // ポートフォリオ作成処理
 
             $title = $request->input("title");
@@ -541,7 +542,6 @@ class PortController extends Controller
             // ↓ポートフォリオ一覧画面
             return view("port.index", compact("ports"));
         }
-
     }
 
     /**

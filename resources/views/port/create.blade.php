@@ -312,6 +312,65 @@
                             <br>
                             <input type="file" name="image[0][]" data-existing-count="{{ $count2 }}" id="image-upload" accept="image/*" class="input-image" multiple>
                         </div>
+                    
+                    <!-- ↓ここの式がおもいつかない。 -->
+                    @elseif ($port->id == $portitem->port_id)
+                        
+                        <!-- 1つ目のブロック（初期表示・削除不可） -->
+                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            <span class="label-itemname">項目1名</span>
+                            <br>
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.0') }}" placeholder="50文字以内" class="text2" required>
+
+                            <br><br>
+
+                            <span class="label-itemfontsize">項目1名文字サイズ</span>
+                            <br>
+                            <select name="itemfontsize[]" class="select">
+                                @for ($i = 24; $i <= 28; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-itemfontcolor">項目1名文字色</span>
+                            <br>
+                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.0', '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-contentname">項目1内容</span>
+                            <br>
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
+
+                            <br><br>
+
+                            <span class="label-contentsize">項目1内容文字サイズ</span>
+                            <br>
+                            <select name="contentsize[]" class="select">
+                                @for ($i = 15; $i <= 23; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-contentcolor">項目1内容文字色</span>
+                            <br>
+                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor.0', '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-image">画像1</span>
+                            <br>
+                            <label for="image-upload">画像を選択（最大10枚まで）</label>
+                            <br>
+                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                        </div>
+
+                       
+                    
                     @endif
                 @endforeach
             </div>
@@ -489,7 +548,10 @@
             clone.querySelector('textarea').value = '';
             clone.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
             clone.querySelectorAll('input[type="color"]').forEach(color => color.value = '#000000');
-            clone.querySelector('input[type="file"]').value = '';
+            
+            const fileInput = clone.querySelector('input[type="file"]');
+            fileInput.value = '';
+            fileInput.dataset.existingCount = 0;
 
 
             // 複製した画像を削除
