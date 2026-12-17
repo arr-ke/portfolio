@@ -136,7 +136,7 @@
             @endif
 
             or
-            <input type="file" name="back2">
+            <input type="file" name="back2" class="input-image0">
 
             <br>
             <br>
@@ -153,7 +153,23 @@
             @php 
                 $count = 1;
                 $count1 = 1;
+                $count3 = 0;
+                $count4 = 0;
             @endphp
+
+            <!-- 項目数の集計 -->
+            @foreach ($portitems as $portitem)
+                @php    
+                    $count3++;
+                @endphp
+
+                <!-- ↓ポートIDとポート項目のポートIDが一致しているのかを真偽判定しています。 -->
+                @if ($port->id == $portitem->port_id)
+                    @php
+                        $count4++;
+                    @endphp
+                @endif
+            @endforeach
 
             <!-- 項目全体を囲む親コンテナ -->
             <div id="items-container">
@@ -163,14 +179,12 @@
                         <!-- 1つ目のブロック（初期表示・削除不可） -->
                         <div class="item-block" id="itemselect[]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
                             
-                            <!-- <div class="itemselect-wrap" style="display: none;"> -->
-                                <select name="itemselect[]" class="select">
-                                    <option value="nodelete" class="value">項目を削除しない</option>
-                                    <option value="delete" class="value">項目を削除する</option>
-                                </select>
-                                <br>
-                                <br>
-                            <!-- </div> -->
+                            <select name="itemselect[]" class="select">
+                                <option value="nodelete" class="value">項目を削除しない</option>
+                                <option value="delete" class="value">項目を削除する</option>
+                            </select>
+                            <br>
+                            <br>
                             
                             <span class="label-itemname">項目{{ $count1 }}名</span>
                             <br>
@@ -313,8 +327,8 @@
                             <input type="file" name="image[0][]" data-existing-count="{{ $count2 }}" id="image-upload" accept="image/*" class="input-image" multiple>
                         </div>
                     
-                    <!-- ↓ここの式がおもいつかない。 -->
-                    @elseif ($port->id == $portitem->port_id)
+                    <!-- ↓count3-count4の答えがcount3と一致しているのかを真偽判定しています。 -->
+                    @elseif ($count3 - $count4 == $count3)
                         
                         <!-- 1つ目のブロック（初期表示・削除不可） -->
                         <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
@@ -369,7 +383,7 @@
                             <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
                         </div>
 
-                       
+                       @break
                     
                     @endif
                 @endforeach
@@ -418,7 +432,7 @@
             <br>
             <input type="color" name="back1" value="{{ old('back1') }}" class="color">
             or
-            <input type="file" name="back2">
+            <input type="file" name="back2" class="input-image0">
 
             <br>
             <br>
@@ -489,6 +503,7 @@
                 <button type="button" id="remove-btn" style="display: none;">-</button>
             </div>
         </form>
+
     </h3>
 @endif
 

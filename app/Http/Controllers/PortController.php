@@ -122,7 +122,6 @@ class PortController extends Controller
                 ->withInput();
             }
         }
-        
 
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
@@ -226,7 +225,7 @@ class PortController extends Controller
 
                                     } else {
                                         // ↓ポートフォリオ作成画面
-                                        return redirect()->route("ports.create")
+                                        return redirect()->route("ports.create", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                                         ->withInput();
                                     }
@@ -234,7 +233,7 @@ class PortController extends Controller
                             }
                         } else {
                             // ↓ポートフォリオ作成画面
-                            return redirect()->route("ports.create")
+                            return redirect()->route("ports.create", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                             ->withInput();
                         }
@@ -267,7 +266,7 @@ class PortController extends Controller
 
                 } else {
                     // ↓ポートフォリオ作成画面
-                    return redirect()->route("ports.create")
+                    return redirect()->route("ports.create", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                     ->withInput();
                 }
@@ -303,6 +302,26 @@ class PortController extends Controller
                 $port->middle = NULL;
 
                 $port->updated_at = Carbon::now('Asia/Tokyo');
+
+
+                $portitems = Portitem::where('port_id', $port->id)->get()->values();
+
+                $count1 = 0;
+                
+                foreach ($portitems as $index => $portitem) {
+                    $count1++;
+                    if ($request->input("itemselect.{$index}") === "delete") {
+                        $count1--;
+                    }
+                }
+
+                if ($count1 <= 0) {
+                    // ↓ポートフォリオ作成画面
+                    return redirect()->route("ports.create", ['id' => $port->id])
+                    ->with('portcrateerror', "項目が一つもなく作成をしようとしています。")
+                    ->withInput();
+                }
+
 
                 // ↓ポートフォリオ名テーブルに更新ができたのかを真偽判定しています。
                 if ($port->save()) {
@@ -379,7 +398,7 @@ class PortController extends Controller
 
                                     } else {
                                         // ↓ポートフォリオ作成画面
-                                        return redirect()->route("ports.create")
+                                        return redirect()->route("ports.create", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                                         ->withInput();
                                     }
@@ -387,7 +406,7 @@ class PortController extends Controller
                             }
                         } else {
                             // ↓ポートフォリオ作成画面
-                            return redirect()->route("ports.create")
+                            return redirect()->route("ports.create", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                             ->withInput();
                         }
@@ -420,7 +439,7 @@ class PortController extends Controller
 
                 } else {
                     // ↓ポートフォリオ作成画面
-                    return redirect()->route("ports.create")
+                    return redirect()->route("ports.create", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
                     ->withInput();
                 }
