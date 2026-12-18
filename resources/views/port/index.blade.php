@@ -42,12 +42,13 @@
                 <button type="submit" class="submit2">ログアウト</button>
             </form>
 
-            <!-- ↓ユーザー登録画面 -->
+            <!-- ↓ポートフォリオ作成画面 -->
             <form action="{{ route('ports.create') }}" class="form3" method="get">
                 <button type="submit" class="submit2">白紙作成</button>
             </form>
 
-            <form action="" class="form4">
+            <!-- ↓ポートフォリオ作成画面（デフォルト） -->
+            <form action="{{ route('ports.createdefault') }}" class="form4" method="get">
                 <button type="submit" class="submit2">デフォルト作成</button>
             </form>
         </ul>

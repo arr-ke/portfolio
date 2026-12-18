@@ -730,4 +730,40 @@ class PortController extends Controller
         // ↓PDFをダウンロードしています。
         return $pdf->download($port->titlename. '.pdf');
     }
+
+    public function createdefault(PortRequest $request)
+    {
+        // ポートフォリオ作成画面処理
+
+        // ↓リンクエラーが起きていないかを真偽判定しています。
+        if (!view()->exists('port.createdefault')) {
+            // ↓エラー画面
+            return redirect()->route("ports.error")->with('value', "1");
+        }
+
+        try {
+
+            $id = $request->query('id');
+            
+            // ↓idがNULLなのかを真偽判定しています。
+            if ($id == NULL) {
+                $port = NULL;
+                $portitems = collect();
+                $portitemimgs = collect();
+            } else {
+                $port = Port::findOrFail($id);
+                $portitems = Portitem::all();
+                $portitemimgs = Portitemimg::all();
+            }
+
+            // ↓ポートフォリオ作成画面
+            return view("port.createdefault", compact("port", "portitems", "portitemimgs"));
+
+            
+            // 原因不明エラーが起きた時
+        } catch (Exception $e) {
+            // ↓エラー画面
+            return redirect()->route("ports.error")->with('value', "2");
+        }
+    }
 }

@@ -24,6 +24,9 @@ Route::middleware('auth')->group(function () {
 
     // ↓PDF出力のパス
     Route::post("portspdfoutput", [PortController::class, 'pdfoutput'])->name("ports.pdfoutput");
+
+    // ↓ポートフォリオ作成（デフォルト）のパス
+    Route::get("portscreatedefault", [PortController::class, 'createdefault'])->name("ports.createdefault");
 });
 
 // ↓未ログインエラーのパス

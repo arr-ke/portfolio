@@ -21,6 +21,8 @@
             </a>
             　
         @endfor
+        
+        ※複数の項目を登録するとフリーズする場合があります。
     </div>
 </h3>
 
@@ -43,7 +45,8 @@
                 <button type="submit" class="submit2">ログアウト</button>
             </form>
 
-            <form action="" class="form3">
+            <!-- ↓ポートフォリオ作成画面（デフォルト） -->
+            <form action="{{ route('ports.createdefault') }}" class="form3" method="get">
                 <button type="submit" class="submit2">デフォルト作成</button>
             </form>
 
