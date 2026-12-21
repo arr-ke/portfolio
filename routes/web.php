@@ -19,14 +19,17 @@ Route::middleware('auth')->group(function () {
     // ↓ログインエラーのパス
     Route::get("portserror", [PortController::class, 'error'])->name("ports.error");
 
-    // ↓PDFインプットのパス
+    // ↓PDFインプット画面のパス
     Route::get("portspdfinput/{id}", [PortController::class, 'pdfinput'])->name("ports.pdfinput");
 
     // ↓PDF出力のパス
     Route::post("portspdfoutput", [PortController::class, 'pdfoutput'])->name("ports.pdfoutput");
 
-    // ↓ポートフォリオ作成（デフォルト）のパス
+    // ↓ポートフォリオ作成（デフォルト）画面のパス
     Route::get("portscreatedefault", [PortController::class, 'createdefault'])->name("ports.createdefault");
+
+    // ↓ポートフォリオ作成（デフォルト）処理パス
+    Route::post("portsstoredefault", [PortController::class, 'storedefault'])->name("ports.storedefault");
 });
 
 // ↓未ログインエラーのパス

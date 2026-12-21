@@ -68,11 +68,20 @@
     </nav>
 </header>
 
+@php
+    $itemname = ["プロフィール", "障害説明", "学歴・職歴", "スキル", "制作物1", "制作物2"];
+
+    $contentname = ["私の名前は、田中です。", "私の障害は、ASD（自閉スペクトラム症）です。",
+                    "私の学歴\n20XX年〇〇高校 卒業\n20XX年〇〇大学 入学\n20XX年〇〇大学 卒業",
+                    "私は、Javaでのアプリ開発をすることができます。", 
+                    "ECアプリを作りました。", "Webアプリを作りました。"];
+@endphp
+
 <!-- ↓途中保存からきたのかを真偽判定しています。 -->
 @if (isset($port))
     <h3>
         <!-- ↓ポートフォリオ作成処理 -->
-        <form action="{{ route('ports.store', ['id' => $port->id]) }}" enctype="multipart/form-data" id="form-data" method="post">
+        <form action="{{ route('ports.storedefault', ['id' => $port->id]) }}" enctype="multipart/form-data" id="form-data" method="post">
             @csrf
         
             タイトル
@@ -332,59 +341,72 @@
                     
                     <!-- ↓count3-count4の答えがcount3と一致しているのかを真偽判定しています。 -->
                     @elseif ($count3 - $count4 == $count3)
-                        
-                        <!-- 1つ目のブロック（初期表示・削除不可） -->
-                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
-                            <span class="label-itemname">項目1名</span>
-                            <br>
-                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.0') }}" placeholder="50文字以内" class="text2" required>
 
-                            <br><br>
+                        @for ($count5 = 0; $count5 <= 5; $count5++)
+                    
+                            <!-- 1つ目のブロック（初期表示・削除不可） -->
+                            <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                                <span class="label-itemname">項目1名</span>
+                                <br>
+                                <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+                                @if (old('itemname.$count1 - 1'))
+                                    <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.0') }}" placeholder="50文字以内" class="text2" required>
+                                @else
+                                    <input type="text" name="itemname[]" maxlength="50" value="{{ $itemname[$count5] }}" placeholder="50文字以内" class="text2" required>
+                                @endif
 
-                            <span class="label-itemfontsize">項目1名文字サイズ</span>
-                            <br>
-                            <select name="itemfontsize[]" class="select">
-                                @for ($i = 24; $i <= 28; $i++)
-                                    <option value="{{ $i }}">{{ $i }}</option>
-                                @endfor
-                            </select>
+                                <br><br>
 
-                            <br><br>
+                                <span class="label-itemfontsize">項目1名文字サイズ</span>
+                                <br>
+                                <select name="itemfontsize[]" class="select">
+                                    @for ($i = 24; $i <= 28; $i++)
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endfor
+                                </select>
 
-                            <span class="label-itemfontcolor">項目1名文字色</span>
-                            <br>
-                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.0', '#000000') }}" class="color" required>
+                                <br><br>
 
-                            <br><br>
+                                <span class="label-itemfontcolor">項目1名文字色</span>
+                                <br>
+                                <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.0', '#000000') }}" class="color" required>
 
-                            <span class="label-contentname">項目1内容</span>
-                            <br>
+                                <br><br>
+
+                                <span class="label-contentname">項目1内容</span>
+                                <br>
+                                <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+                        @if (old('contentname.$count1 - 1'))
                             <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
+                        @else
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ $contentname[$count5] }}</textarea>
+                        @endif
 
-                            <br><br>
+                                <br><br>
 
-                            <span class="label-contentsize">項目1内容文字サイズ</span>
-                            <br>
-                            <select name="contentsize[]" class="select">
-                                @for ($i = 15; $i <= 23; $i++)
-                                    <option value="{{ $i }}">{{ $i }}</option>
-                                @endfor
-                            </select>
+                                <span class="label-contentsize">項目1内容文字サイズ</span>
+                                <br>
+                                <select name="contentsize[]" class="select">
+                                    @for ($i = 15; $i <= 23; $i++)
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endfor
+                                </select>
 
-                            <br><br>
+                                <br><br>
 
-                            <span class="label-contentcolor">項目1内容文字色</span>
-                            <br>
-                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor.0', '#000000') }}" class="color" required>
+                                <span class="label-contentcolor">項目1内容文字色</span>
+                                <br>
+                                <input type="color" name="contentcolor[]" value="{{ old('contentcolor.0', '#000000') }}" class="color" required>
 
-                            <br><br>
+                                <br><br>
 
-                            <span class="label-image">画像1</span>
-                            <br>
-                            <label for="image-upload">画像を選択（最大10枚まで）</label>
-                            <br>
-                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
-                        </div>
+                                <span class="label-image">画像1</span>
+                                <br>
+                                <label for="image-upload">画像を選択（最大10枚まで）</label>
+                                <br>
+                                <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                            </div>
+                        @endfor
 
                        @break
                     
@@ -400,15 +422,19 @@
         </form>
     </h3>
 @else
-
     <h3>
         <!-- ↓ポートフォリオ作成処理 -->
-        <form action="{{ route('ports.store') }}" enctype="multipart/form-data" id="form-data" method="post">
+        <form action="{{ route('ports.storedefault') }}" enctype="multipart/form-data" id="form-data" method="post">
             @csrf
         
             タイトル
             <br>
-            <input type="text" name="title" maxlength="30" value="{{ old('title') }}" placeholder="30文字以内" class="text2" required>
+            <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+            @if (old('title'))
+                <input type="text" name="title" maxlength="30" value="{{ old('title') }}" placeholder="30文字以内" class="text2" required>
+            @else
+                <input type="text" name="title" maxlength="30" value="私のポートフォリオ" placeholder="30文字以内" class="text2" required>
+            @endif
 
             <br>
             <br>
@@ -433,7 +459,12 @@
 
             背景
             <br>
-            <input type="color" name="back1" value="{{ old('back1') }}" class="color">
+            <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+            @if (old('back1'))
+                <input type="color" name="back1" value="{{ old('back1') }}" class="color">
+            @else
+                <input type="color" name="back1" value="#ffffff" class="color">
+            @endif
             or
             <input type="file" name="back2" class="input-image0">
 
@@ -446,58 +477,69 @@
 
             <!-- 項目全体を囲む親コンテナ -->
             <div id="items-container">
-                <!-- 1つ目のブロック（初期表示・削除不可） -->
-                <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
-                    <span class="label-itemname">項目1名</span>
-                    <br>
-                    <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.0') }}" placeholder="50文字以内" class="text2" required>
+                @for ($count5 = 0; $count5 <= 5; $count5++)
+                    <!-- 1つ目のブロック（初期表示・削除不可） -->
+                    <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                        <span class="label-itemname">項目1名</span>
+                        <br>
+                        <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+                        @if (old('itemname.$count1 - 1'))
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.0') }}" placeholder="50文字以内" class="text2" required>
+                        @else
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ $itemname[$count5] }}" placeholder="50文字以内" class="text2" required>
+                        @endif
 
-                    <br><br>
+                        <br><br>
 
-                    <span class="label-itemfontsize">項目1名文字サイズ</span>
-                    <br>
-                    <select name="itemfontsize[]" class="select">
-                        @for ($i = 24; $i <= 28; $i++)
-                            <option value="{{ $i }}">{{ $i }}</option>
-                        @endfor
-                    </select>
+                        <span class="label-itemfontsize">項目1名文字サイズ</span>
+                        <br>
+                        <select name="itemfontsize[]" class="select">
+                            @for ($i = 24; $i <= 28; $i++)
+                                <option value="{{ $i }}">{{ $i }}</option>
+                            @endfor
+                        </select>
 
-                    <br><br>
+                        <br><br>
 
-                    <span class="label-itemfontcolor">項目1名文字色</span>
-                    <br>
-                    <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.0', '#000000') }}" class="color" required>
+                        <span class="label-itemfontcolor">項目1名文字色</span>
+                        <br>
+                        <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.0', '#000000') }}" class="color" required>
 
-                    <br><br>
+                        <br><br>
 
-                    <span class="label-contentname">項目1内容</span>
-                    <br>
-                    <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
+                        <span class="label-contentname">項目1内容</span>
+                        <br>
+                        <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
+                        @if (old('contentname.$count1 - 1'))
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
+                        @else
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ $contentname[$count5] }}</textarea>
+                        @endif
+                        <br><br>
 
-                    <br><br>
+                        <span class="label-contentsize">項目1内容文字サイズ</span>
+                        <br>
+                        <select name="contentsize[]" class="select">
+                            @for ($i = 15; $i <= 23; $i++)
+                                <option value="{{ $i }}">{{ $i }}</option>
+                            @endfor
+                        </select>
 
-                    <span class="label-contentsize">項目1内容文字サイズ</span>
-                    <br>
-                    <select name="contentsize[]" class="select">
-                        @for ($i = 15; $i <= 23; $i++)
-                            <option value="{{ $i }}">{{ $i }}</option>
-                        @endfor
-                    </select>
+                        <br><br>
 
-                    <br><br>
+                        <span class="label-contentcolor">項目1内容文字色</span>
+                        <br>
+                        <input type="color" name="contentcolor[]" value="{{ old('contentcolor.0', '#000000') }}" class="color" required>
 
-                    <span class="label-contentcolor">項目1内容文字色</span>
-                    <br>
-                    <input type="color" name="contentcolor[]" value="{{ old('contentcolor.0', '#000000') }}" class="color" required>
+                        <br><br>
 
-                    <br><br>
-
-                    <span class="label-image">画像1</span>
-                    <br>
-                    <label for="image-upload">画像を選択（最大10枚まで）</label>
-                    <br>
-                    <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
-                </div>
+                        <span class="label-image">画像1</span>
+                        <br>
+                        <label for="image-upload">画像を選択（最大10枚まで）</label>
+                        <br>
+                        <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                    </div>
+                @endfor
             </div>
 
             <!-- 追加・削除ボタン -->
@@ -552,6 +594,9 @@
                 block.querySelector('.input-image').name = `image[${index}][]`;
             });
         }
+
+        const defaultItemNames = @json($itemname);
+        const defaultContentnames = @json($contentname);
 
         // ＋ボタンの処理
         addBtn.addEventListener('click', function () {
