@@ -90,6 +90,15 @@ class PortController extends Controller
     {
         $id = $request->query('id');
 
+        // 入力項目をのカウント処理
+        $itemcount = count($request->input('itemname', []));
+
+        $count2 = 0;
+
+        for($i = 0; $i < $itemcount; $i++) {
+            $count2++;
+        }
+
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
             // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
@@ -97,6 +106,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -104,6 +114,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             }
         } else {
@@ -112,6 +123,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -119,6 +131,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             }
         }
@@ -303,8 +316,8 @@ class PortController extends Controller
 
                 $port->middle = NULL;
 
+                $port->created_at = Carbon::now('Asia/Tokyo');
                 $port->updated_at = Carbon::now('Asia/Tokyo');
-
 
                 $portitems = Portitem::where('port_id', $port->id)->get()->values();
 
@@ -351,6 +364,7 @@ class PortController extends Controller
                         $portitem->contentsize = $request->input("contentsize.$i");
                         $portitem->contentcolor = $request->input("contentcolor.$i");
 
+                        $portitem->created_at = Carbon::now('Asia/Tokyo');
                         $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
@@ -774,6 +788,15 @@ class PortController extends Controller
     {
         $id = $request->query('id');
 
+        // 入力項目をのカウント処理
+        $itemcount = count($request->input('itemname', []));
+
+        $count2 = 0;
+
+        for($i = 0; $i < $itemcount; $i++) {
+            $count2++;
+        }
+
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
             // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
@@ -781,6 +804,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -788,6 +812,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             }
         } else {
@@ -796,6 +821,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -803,6 +829,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
+                ->with('itemcount', "{$count2}")
                 ->withInput();
             }
         }
@@ -958,7 +985,6 @@ class PortController extends Controller
                 $port = Port::findOrFail($id);
                 $portitems = Portitem::all();
                 $portitemimgs = Portitemimg::all();
-                $storedefault = session("save");
 
                 // ↓ポートフォリオ作成画面
                 return view("port.createdefault", compact("port", "portitems", "portitemimgs"));
@@ -986,6 +1012,7 @@ class PortController extends Controller
 
                 $port->middle = NULL;
 
+                $port->created_at = Carbon::now('Asia/Tokyo');
                 $port->updated_at = Carbon::now('Asia/Tokyo');
 
 
@@ -1034,6 +1061,7 @@ class PortController extends Controller
                         $portitem->contentsize = $request->input("contentsize.$i");
                         $portitem->contentcolor = $request->input("contentcolor.$i");
 
+                        $portitem->created_at = Carbon::now('Asia/Tokyo');
                         $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
@@ -1130,7 +1158,6 @@ class PortController extends Controller
                 }
 
                 $ports = Port::all();
-                $storedefault = session(NULL);
 
                 // ↓ポートフォリオ一覧画面
                 return view("port.index", compact("ports"));
@@ -1243,8 +1270,6 @@ class PortController extends Controller
             }
 
             $ports = Port::all();
-
-            $storedefault = session(NULL);
 
             // ↓ポートフォリオ一覧画面
             return view("port.index", compact("ports"));

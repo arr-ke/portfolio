@@ -390,6 +390,64 @@
                     
                     @endif
                 @endforeach
+
+                @if (session('itemcount'))
+                    @for ($count5 = 1; $count5 < session('itemcount'); $count5++)
+
+                        <!-- 1つ目のブロック（初期表示・削除不可） -->
+                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            <span class="label-itemname">項目{{ $count5 + 1 }}名</span>
+                            <br>
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname' . $count5) }}" placeholder="50文字以内" class="text2" required>
+
+                            <br><br>
+
+                            <span class="label-itemfontsize">項目{{ $count5 + 1 }}名文字サイズ</span>
+                            <br>
+                            <select name="itemfontsize[]" class="select">
+                                @for ($i = 24; $i <= 28; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-itemfontcolor">項目{{ $count5 + 1 }}名文字色</span>
+                            <br>
+                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-contentname">項目{{ $count5 + 1 }}内容</span>
+                            <br>
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname' . $count5) }}</textarea>
+
+                            <br><br>
+
+                            <span class="label-contentsize">項目{{ $count5 + 1 }}内容文字サイズ</span>
+                            <br>
+                            <select name="contentsize[]" class="select">
+                                @for ($i = 15; $i <= 23; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-contentcolor">項目{{ $count5 + 1 }}内容文字色</span>
+                            <br>
+                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-image">画像{{ $count5 + 1 }}</span>
+                            <br>
+                            <label for="image-upload">画像を選択（最大10枚まで）</label>
+                            <br>
+                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                        </div>
+                    @endfor
+                @endif
             </div>
 
             <!-- 追加・削除ボタン -->
@@ -498,6 +556,63 @@
                     <br>
                     <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
                 </div>
+
+                @if (session('itemcount'))
+                    @for ($count5 = 1; $count5 < session('itemcount'); $count5++)
+                        <!-- 1つ目のブロック（初期表示・削除不可） -->
+                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            <span class="label-itemname">項目{{ $count5 + 1 }}名</span>
+                            <br>
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname' . $count5) }}" placeholder="50文字以内" class="text2" required>
+
+                            <br><br>
+
+                            <span class="label-itemfontsize">項目{{ $count5 + 1 }}名文字サイズ</span>
+                            <br>
+                            <select name="itemfontsize[]" class="select">
+                                @for ($i = 24; $i <= 28; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-itemfontcolor">項目{{ $count5 + 1 }}名文字色</span>
+                            <br>
+                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-contentname">項目{{ $count5 + 1 }}内容</span>
+                            <br>
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname' . $count5) }}</textarea>
+
+                            <br><br>
+
+                            <span class="label-contentsize">項目{{ $count5 + 1 }}内容文字サイズ</span>
+                            <br>
+                            <select name="contentsize[]" class="select">
+                                @for ($i = 15; $i <= 23; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-contentcolor">項目{{ $count5 + 1 }}内容文字色</span>
+                            <br>
+                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-image">画像{{ $count5 + 1 }}</span>
+                            <br>
+                            <label for="image-upload">画像を選択（最大10枚まで）</label>
+                            <br>
+                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                        </div>
+                    @endfor
+                @endif
             </div>
 
             <!-- 追加・削除ボタン -->

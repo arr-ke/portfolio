@@ -11,7 +11,7 @@
     </div>
 @endif
 
-<h1 class="top">ポートフォリオ（デフォルト）作成</h1>
+<h1 class="top">ポートフォリオ作成</h1>
 
 <h3>
     <div class="header2">
@@ -412,6 +412,8 @@
                     
                     @endif
                 @endforeach
+
+                
             </div>
 
             <!-- 追加・削除ボタン -->
