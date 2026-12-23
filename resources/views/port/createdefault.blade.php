@@ -167,6 +167,7 @@
                 $count1 = 1;
                 $count3 = 0;
                 $count4 = 0;
+                $count5 = 0;
             @endphp
 
             <!-- 項目数の集計 -->
@@ -190,7 +191,23 @@
                     @if ($port->id == $portitem->port_id)
                         <!-- 1つ目のブロック（初期表示・削除不可） -->
                         <div class="item-block" id="itemselect[]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
-                            
+                            <select name="itemselect[]" class="select">
+                                <!-- ↓作成or途中保存失敗項目削除がnodeleteと一致しているのかを真偽判定しています。 -->
+                                @if (old('itemselect.$count1 - 1') == "nodelete")
+                                    <option value="nodelete" class="value" selected>項目を削除しない</option>
+                                    <option value="delete" class="value">項目を削除する</option>
+                                <!-- ↓作成or途中保存失敗項目削除がdeleteと一致しているのかを真偽判定しています。 -->
+                                @elseif (old('itemselect.$count1 - 1') == "delete")
+                                    <option value="nodelete" class="value">項目を削除しない</option>
+                                    <option value="delete" class="value" selected>項目を削除する</option>
+                                @else
+                                    <option value="nodelete" class="value">項目を削除しない</option>
+                                    <option value="delete" class="value">項目を削除する</option>
+                                @endif
+                            </select>
+                            <br>
+                            <br>
+                        
                             <select name="itemselect[]" class="select">
                                 <option value="nodelete" class="value">項目を削除しない</option>
                                 <option value="delete" class="value">項目を削除する</option>
@@ -330,6 +347,10 @@
                                         @endif
                                     @endforeach
                                 </div>
+
+                                @php
+                                    $count5++;
+                                @endphp
                             @endif
 
                             <br>
@@ -376,11 +397,11 @@
                                 <span class="label-contentname">項目1内容</span>
                                 <br>
                                 <!-- ↓作成or途中保存失敗したのかを真偽判定しています。 -->
-                        @if (old('contentname.$count1 - 1'))
-                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
-                        @else
-                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ $contentname[$count5] }}</textarea>
-                        @endif
+                                @if (old('contentname.$count1 - 1'))
+                                    <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.0') }}</textarea>
+                                @else
+                                    <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ $contentname[$count5] }}</textarea>
+                                @endif
 
                                 <br><br>
 
@@ -413,6 +434,91 @@
                     @endif
                 @endforeach
 
+                <!-- ↓セッションがあるのかを真偽判定しています。 -->
+                @if (session('itemcount'))
+                    @for ($count5 = 1; $count5 < session('itemcount'); $count5++)
+
+                        <!-- 1つ目のブロック（初期表示・削除不可） -->
+                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            <select name="itemselect[]" class="select">
+                                <!-- ↓作成or途中保存失敗項目削除がnodeleteと一致しているのかを真偽判定しています。 -->
+                                @if (old('itemselect.' . $count5) == "nodelete")
+                                    <option value="nodelete" class="value" selected>項目を削除しない</option>
+                                    <option value="delete" class="value">項目を削除する</option>
+                                <!-- ↓作成or途中保存失敗項目削除がdeleteと一致しているのかを真偽判定しています。 -->
+                                @elseif (old('itemselect.' . $count5) == "delete")
+                                    <option value="nodelete" class="value">項目を削除しない</option>
+                                    <option value="delete" class="value" selected>項目を削除する</option>
+                                @else
+                                    <option value="nodelete" class="value">項目を削除しない</option>
+                                    <option value="delete" class="value">項目を削除する</option>
+                                @endif
+                            </select>
+                            <br>
+                            <br>
+                        
+                            <span class="label-itemname">項目{{ $count5 + 1 }}名</span>
+                            <br>
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.' . $count5) }}" placeholder="50文字以内" class="text2" required>
+
+                            <br><br>
+
+                            <span class="label-itemfontsize">項目{{ $count5 + 1 }}名文字サイズ</span>
+                            <br>
+                            <select name="itemfontsize[]" class="select">
+                                @for ($i = 24; $i <= 28; $i++)
+                                    <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                    @if (old('itemfontsize.' . $count5) == $i)
+                                        <option value="{{ $i }}" selected>{{ $i }}</option>
+                                    @else
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endif
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-itemfontcolor">項目{{ $count5 + 1 }}名文字色</span>
+                            <br>
+                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-contentname">項目{{ $count5 + 1 }}内容</span>
+                            <br>
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.' . $count5) }}</textarea>
+
+                            <br><br>
+
+                            <span class="label-contentsize">項目{{ $count5 + 1 }}内容文字サイズ</span>
+                            <br>
+                            <select name="contentsize[]" class="select">
+                                @for ($i = 15; $i <= 23; $i++)
+                                    <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                    @if (old('contentsize.' . $count5) == $i)
+                                        <option value="{{ $i }}" selected>{{ $i }}</option>
+                                    @else
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endif
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-contentcolor">項目{{ $count5 + 1 }}内容文字色</span>
+                            <br>
+                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor.' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-image">画像{{ $count5 + 1 }}</span>
+                            <br>
+                            <label for="image-upload">画像を選択（最大10枚まで）</label>
+                            <br>
+                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                        </div>
+                    @endfor
+                @endif
                 
             </div>
 
@@ -445,7 +551,12 @@
             <br>
             <select name="titlesize" class="select">
                 @for ($i = 32; $i <= 40; $i++)
-                    <option value="@php echo $i; @endphp">@php echo $i; @endphp</option>
+                    <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                    @if (old('titlesize') == $i)
+                        <option value="{{ old('titlesize') }}" selected>{{ old('titlesize') }}</option>
+                    @else
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endif
                 @endfor
             </select>
 
@@ -497,7 +608,12 @@
                         <br>
                         <select name="itemfontsize[]" class="select">
                             @for ($i = 24; $i <= 28; $i++)
-                                <option value="{{ $i }}">{{ $i }}</option>
+                                <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                @if (old('itemfontsize.0') == $i)
+                                    <option value="{{ $i }}" selected>{{ $i }}</option>
+                                @else
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endif
                             @endfor
                         </select>
 
@@ -523,7 +639,12 @@
                         <br>
                         <select name="contentsize[]" class="select">
                             @for ($i = 15; $i <= 23; $i++)
-                                <option value="{{ $i }}">{{ $i }}</option>
+                                <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                @if (old('contentsize.0') == $i)
+                                    <option value="{{ $i }}" selected>{{ $i }}</option>
+                                @else
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endif
                             @endfor
                         </select>
 
@@ -542,6 +663,77 @@
                         <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
                     </div>
                 @endfor
+
+                <!-- ↓セッションがあるのかを真偽判定しています。 -->
+                @if (session('itemcount'))
+
+                    @for (; $count5 < session('itemcount'); $count5++)
+
+                        <br>
+                        <!-- 1つ目のブロック（初期表示・削除不可） -->
+                        <div class="item-block" id="itemname[{{ $count }}]" style="border: 1px; padding: 15px; margin-bottom: 20px;">
+                            <span class="label-itemname">項目{{ $count5 + 1 }}名</span>
+                            <br>
+                            <input type="text" name="itemname[]" maxlength="50" value="{{ old('itemname.' . $count5) }}" placeholder="50文字以内" class="text2" required>
+
+                            <br><br>
+
+                            <span class="label-itemfontsize">項目{{ $count5 + 1 }}名文字サイズ</span>
+                            <br>
+                            <select name="itemfontsize[]" class="select">
+                                @for ($i = 24; $i <= 28; $i++)
+                                    <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                    @if (old('itemfontsize.' . $count5) == $i)
+                                        <option value="{{ $i }}" selected>{{ $i }}</option>
+                                    @else
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endif
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-itemfontcolor">項目{{ $count5 + 1 }}名文字色</span>
+                            <br>
+                            <input type="color" name="itemfontcolor[]" value="{{ old('itemfontcolor.' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-contentname">項目{{ $count5 + 1 }}内容</span>
+                            <br>
+                            <textarea name="contentname[]" maxlength="1000" rows="25" cols="100" placeholder="1000文字以内" required>{{ old('contentname.' . $count5) }}</textarea>
+
+                            <br><br>
+
+                            <span class="label-contentsize">項目{{ $count5 + 1 }}内容文字サイズ</span>
+                            <br>
+                            <select name="contentsize[]" class="select">
+                                @for ($i = 15; $i <= 23; $i++)
+                                    <!-- ↓文字サイズとiが一致しているのかを真偽判定しています。 -->
+                                    @if (old('contentsize.' . $count5) == $i)
+                                        <option value="{{ $i }}" selected>{{ $i }}</option>
+                                    @else
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endif
+                                @endfor
+                            </select>
+
+                            <br><br>
+
+                            <span class="label-contentcolor">項目{{ $count5 + 1 }}内容文字色</span>
+                            <br>
+                            <input type="color" name="contentcolor[]" value="{{ old('contentcolor.' . $count5, '#000000') }}" class="color" required>
+
+                            <br><br>
+
+                            <span class="label-image">画像{{ $count5 + 1 }}</span>
+                            <br>
+                            <label for="image-upload">画像を選択（最大10枚まで）</label>
+                            <br>
+                            <input type="file" name="image[0][]" id="image-upload" accept="image/*" class="input-image" multiple>
+                        </div>
+                    @endfor
+                @endif
             </div>
 
             <!-- 追加・削除ボタン -->

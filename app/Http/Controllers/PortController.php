@@ -93,12 +93,6 @@ class PortController extends Controller
         // 入力項目をのカウント処理
         $itemcount = count($request->input('itemname', []));
 
-        $count2 = 0;
-
-        for($i = 0; $i < $itemcount; $i++) {
-            $count2++;
-        }
-
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
             // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
@@ -106,7 +100,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -114,7 +108,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
         } else {
@@ -123,7 +117,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -131,7 +125,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
         }
@@ -240,6 +234,7 @@ class PortController extends Controller
                                         // ↓ポートフォリオ作成画面
                                         return redirect()->route("ports.create", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->with('itemcount', "{$itemcount}")
                                         ->withInput();
                                     }
                                 }
@@ -248,6 +243,7 @@ class PortController extends Controller
                             // ↓ポートフォリオ作成画面
                             return redirect()->route("ports.create", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->with('itemcount', "{$itemcount}")
                             ->withInput();
                         }
  
@@ -281,6 +277,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -416,6 +413,7 @@ class PortController extends Controller
                                         // ↓ポートフォリオ作成画面
                                         return redirect()->route("ports.create", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->with('itemcount', "{$itemcount}")
                                         ->withInput();
                                     }
                                 }
@@ -424,6 +422,7 @@ class PortController extends Controller
                             // ↓ポートフォリオ作成画面
                             return redirect()->route("ports.create", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->with('itemcount', "{$itemcount}")
                             ->withInput();
                         }
                     }
@@ -457,6 +456,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -511,6 +511,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.create")
                 ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
 
@@ -559,6 +560,7 @@ class PortController extends Controller
                                 // ↓ポートフォリオ作成画面
                                 return redirect()->route("ports.create")
                                 ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                                ->with('itemcount', "{$itemcount}")
                                 ->withInput();
                             }
                         }
@@ -568,6 +570,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.create")
                     ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -791,12 +794,6 @@ class PortController extends Controller
         // 入力項目をのカウント処理
         $itemcount = count($request->input('itemname', []));
 
-        $count2 = 0;
-
-        for($i = 0; $i < $itemcount; $i++) {
-            $count2++;
-        }
-
         // ↓idがNULLではないのかを真偽判定しています。
         if ($id != NULL) {
             // ↓背景色が入力されていないのと、背景画像に画像がないのかを真偽判定しています。
@@ -804,7 +801,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -812,7 +809,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault", ['id' => $id])
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
         } else {
@@ -821,7 +818,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             
             // ↓ 背景色が入力されているのと、背景画像に画像があるのかを真偽判定しています。
@@ -829,7 +826,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault")
                 ->with('portcrateerror', "背景色または背景画像どちらかを入力してください。")
-                ->with('itemcount', "{$count2}")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
         }
@@ -938,6 +935,7 @@ class PortController extends Controller
                                         // ↓ポートフォリオ作成画面
                                         return redirect()->route("ports.createdefault", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->with('itemcount', "{$itemcount}")
                                         ->withInput();
                                     }
                                 }
@@ -946,6 +944,7 @@ class PortController extends Controller
                             // ↓ポートフォリオ作成画面
                             return redirect()->route("ports.createdefault", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->with('itemcount', "{$itemcount}")
                             ->withInput();
                         }
  
@@ -979,6 +978,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.createdefault", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -1031,6 +1031,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.createdefault", ['id' => $port->id])
                     ->with('portcrateerror', "項目が一つもなく作成をしようとしています。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -1113,6 +1114,7 @@ class PortController extends Controller
                                         // ↓ポートフォリオ作成画面
                                         return redirect()->route("ports.createdefault", ['id' => $port->id])
                                         ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                                        ->with('itemcount', "{$itemcount}")
                                         ->withInput();
                                     }
                                 }
@@ -1121,6 +1123,7 @@ class PortController extends Controller
                             // ↓ポートフォリオ作成画面
                             return redirect()->route("ports.createdefault", ['id' => $port->id])
                             ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                            ->with('itemcount', "{$itemcount}")
                             ->withInput();
                         }
                     }
@@ -1154,6 +1157,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.createdefault", ['id' => $port->id])
                     ->with('portcrateerror', "ポートフォリオ途中保存に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
@@ -1207,6 +1211,7 @@ class PortController extends Controller
                 // ↓ポートフォリオ作成画面
                 return redirect()->route("ports.createdefault")
                 ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                ->with('itemcount', "{$itemcount}")
                 ->withInput();
             }
 
@@ -1255,6 +1260,7 @@ class PortController extends Controller
                                 // ↓ポートフォリオ作成画面
                                 return redirect()->route("ports.createdefault")
                                 ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                                ->with('itemcount', "{$itemcount}")
                                 ->withInput();
                             }
                         }
@@ -1264,6 +1270,7 @@ class PortController extends Controller
                     // ↓ポートフォリオ作成画面
                     return redirect()->route("ports.createdefault")
                     ->with('portcrateerror', "ポートフォリオ登録に失敗しました。")
+                    ->with('itemcount', "{$itemcount}")
                     ->withInput();
                 }
 
