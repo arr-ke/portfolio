@@ -7,7 +7,6 @@
     @section('content')
 @endif
 
-
 <!DOCTYPE html>
 <html land="ja">
 <head>
@@ -32,9 +31,12 @@
             src: url("file://{{ storage_path('fonts/ipaexg.ttf') }}") format('truetype');
         }
         
-        * {
-            font-family: 'ipaexg', sans-serif;;
-        }
+        /* ブラウザー表示していないのかを真偽判定しています。 */
+        @if (!empty($isPdf))
+            * {
+                font-family: 'ipaexg', sans-serif;
+            }
+        @endif
 
         html {
             /* リンク移動時のヘッダー高さ調整 */
@@ -54,6 +56,7 @@
 
         
 
+        
         h1 {
             /* 中央揃え */
             text-align: center;
@@ -80,6 +83,7 @@
             /* 横サイズ */
             width: 1500px;
         }
+
     </style>
 </head>
 
@@ -178,11 +182,12 @@
     @foreach ($portitems as $portitem)
         <!-- ↓ユーザIDとログインIDの一致とポートIDとポート項目のポートIDが一致しているのかを真偽判定しています。 -->
         @if (Auth::id() == $port->user_id && $port->id == $portitem->port_id)
-            <div style="font-size: {{ $portitem->itemfontsize }}px; color: {{$portitem->itemfontcolor }};" id="itemname{{ $count2 }}">
+            <div style="font-size: {{ $portitem->itemfontsize }}px; color: {{$portitem->itemfontcolor }}; text-align:left;" id="itemname{{ $count2 }}">
                 {{ $portitem->itemname }}
             </div>
-            <div style="font-size: {{ $portitem->contentsize }}px; color: {{$portitem->contentcolor }};">
-                {{ $portitem->contentname }}
+            <div style="font-size: {{ $portitem->contentsize }}px; color: {{$portitem->contentcolor }}; text-align:left;">
+                <!-- ↓改行して表示しています。 -->
+                {!! nl2br(e($portitem->contentname))  !!}
             </div>
 
             @php

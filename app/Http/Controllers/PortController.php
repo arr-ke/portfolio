@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Exception;
+use setasign\Fpdi\Fpdi;
 
 class PortController extends Controller
 {
@@ -746,9 +747,35 @@ class PortController extends Controller
 
         // ↓PDF化しています。
         $pdf = Pdf::loadView('port.pdfinput', compact('port', 'portitems', 'portitemimgs', 'isPdf'));
+        $pdfContent = $pdf->output();
 
-        // ↓PDFをダウンロードしています。
-        return $pdf->download($port->titlename. '.pdf');
+        // ↓PDF化したファイルを読み込んでいます。
+        $tempPath = storage_path('app/temp_' . uniqid() . '.pdf');
+        file_put_contents($tempPath, $pdfContent);
+
+        $fpdi = new Fpdi();
+        $pageCount = $fpdi->setSourceFile($tempPath);
+
+        // ↓総ページが2ページ以上あるのかを真偽判定し、2ページ以上あれば最後の1ページ以外をコピーしています。
+        $targetPages = ($pageCount > 1) ? $pageCount - 1: $pageCount;
+
+        for ($pageNo = 1; $pageNo <= $targetPages; $pageNo++) {
+            $templateId = $fpdi->importPage($pageNo);
+            $size = $fpdi->getTemplateSize($templateId);
+
+            $fpdi->AddPage($size['orientation'], [$size['width'], $size['height']]);
+            $fpdi->useTemplate($templateId);
+        }
+
+        // ↓一時ファイルを削除
+        unlink($tempPath);
+
+        // ↓編集したPDFをセーブしつつ、最後のページを削除したPDFをダウンロードしています。
+        return response($fpdi->Output('S'), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $port->titlename. '.pdf"',
+        ]);
+
     }
 
     public function createdefault(PortRequest $request)

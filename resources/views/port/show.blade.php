@@ -97,11 +97,12 @@
         @foreach ($portitems as $portitem)
             <!-- ↓ユーザIDとログインIDの一致とポートIDとポート項目のポートIDが一致しているのかを真偽判定しています。 -->
             @if (Auth::id() == $port->user_id && $port->id == $portitem->port_id)
-                <div style="font-size: {{ $portitem->itemfontsize }}px; color: {{$portitem->itemfontcolor }};" id="itemname{{ $count2 }}">
+                <div style="font-size: {{ $portitem->itemfontsize }}px; color: {{$portitem->itemfontcolor }}; text-align:left;" id="itemname{{ $count2 }}">
                     {{ $portitem->itemname }}
                 </div>
-                <div style="font-size: {{ $portitem->contentsize }}px; color: {{$portitem->contentcolor }};">
-                    {{ $portitem->contentname }}
+                <div style="font-size: {{ $portitem->contentsize }}px; color: {{$portitem->contentcolor }}; text-align:left;">
+                    <!-- ↓改行して表示しています。 -->
+                    {!! nl2br(e($portitem->contentname))  !!}
                 </div>
 
                 @php
