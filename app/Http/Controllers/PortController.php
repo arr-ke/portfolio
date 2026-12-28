@@ -156,6 +156,7 @@ class PortController extends Controller
 
                 $port->middle = "save";
 
+                $port->created_at = Carbon::now('Asia/Tokyo');
                 $port->updated_at = Carbon::now('Asia/Tokyo');
 
                 // ↓ポートフォリオ名テーブルに更新ができたのかを真偽判定しています。
@@ -184,6 +185,7 @@ class PortController extends Controller
                         $portitem->contentsize = $request->input("contentsize.$i");
                         $portitem->contentcolor = $request->input("contentcolor.$i");
 
+                        $portitem->created_at = Carbon::now('Asia/Tokyo');
                         $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。
@@ -883,6 +885,7 @@ class PortController extends Controller
 
                 $port->middle = "save";
 
+                $port->created_at = Carbon::now('Asia/Tokyo');
                 $port->updated_at = Carbon::now('Asia/Tokyo');
 
                 // ↓ポートフォリオ名テーブルに更新ができたのかを真偽判定しています。
@@ -911,6 +914,7 @@ class PortController extends Controller
                         $portitem->contentsize = $request->input("contentsize.$i");
                         $portitem->contentcolor = $request->input("contentcolor.$i");
 
+                        $portitem->created_at = Carbon::now('Asia/Tokyo');
                         $portitem->updated_at = Carbon::now('Asia/Tokyo');
 
                         // ↓ポートフォリオ項目テーブルに更新ができたのかを真偽判定しています。

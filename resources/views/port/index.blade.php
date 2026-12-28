@@ -60,23 +60,17 @@
         @foreach ($ports as $port)
         <!-- ↓ユーザIDとログインIDが一致しているのかを真偽判定しています。 -->
             @if (Auth::id() == $port->user_id)
-                <!-- 初めてポートフォリオを途中保存した場合 -->
+                <!-- 作成で途中保存した場合 -->
                 <!-- ↓middleがsaveなのかと作成日と更新日の日付が一致しているのかを真偽判定しています。 -->
                 @if ($port->middle == "save" && $port->created_at == $port->updated_at)
                     製作中
                     <!-- ↓ポートフォリオ作成画面 -->
                     <a href="{{ route('ports.create', ['id' => $port->id]) }}"><h3>{{ $port->titlename }}</h3></a>
-                    
-                <!-- 途中保存したものを途中保存した場合 -->
-                <!-- ↓middleがsaveなのかと作成日と更新日の日付が一致していないのかを真偽判定しています。 -->
-                @elseif ($port->middle == "save" && $port->created_at != $port->updated_at)
-                    製作中
-                    <!-- ↓ポートフォリオ作成画面 -->
-                    <a href="{{ route('ports.create', ['id' => $port->id]) }}"><h3>{{ $port->titlename }}</h3></a>
                 
+                <!-- 更新で途中保存した場合 -->
                 <!-- ↓middleがNULLなのかと作成日と更新日の日付が一致していないのかを真偽判定しています。 -->
                 @elseif ($port->middle == NULL && $port->created_at != $port->updated_at)
-
+                    編集中
 
                 @else
                     <!-- ↓ポートフォリオ閲覧画面 -->
